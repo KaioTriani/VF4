@@ -107,6 +107,20 @@ Metadata e Open Graph por página, `sitemap.xml`, `robots.txt`, manifest, ícone
 
 ## Deploy
 
+**Hostinger (atual):** site Node.js ligado ao repositório `KaioTriani/VF4`, branch `main`. Cada push na `main` gera um build novo sozinho.
+
+O servidor de build da Hostinger tem uma GLIBC antiga, e o compilador nativo do Next (que também move o Turbopack) não carrega lá. Por isso:
+
+- `npm run build` roda `next build --webpack` (o Next usa o compilador em WebAssembly);
+- a configuração fica em `next.config.mjs`, em JavaScript puro;
+- as imagens são servidas sem otimização (`images.unoptimized`), porque o otimizador também depende dessa biblioteca.
+
+Não volte para `next.config.ts` nem para o build com Turbopack, ou o deploy volta a falhar.
+
+Na Hostinger, `NEXT_PUBLIC_SITE_URL` fica em Node.js > Variáveis de ambiente. Ao trocar o domínio, mude a variável e gere um build novo.
+
+**Outras hospedagens:**
+
 Funciona em qualquer hospedagem Node.js (Vercel, Hostinger Node.js, VPS):
 
 1. Configure `NEXT_PUBLIC_SITE_URL` (e `YOUTUBE_API_KEY`, se houver).
