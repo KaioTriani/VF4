@@ -9,7 +9,7 @@ Todo o conteúdo fica em arquivos tipados em `src/content/`, cada fato com a sua
 npm install
 cp .env.example .env.local   # preencha as variáveis abaixo
 npm run dev                  # http://localhost:3090
-npm run build && npm start   # produção, também na porta 3090
+npm run build && npm start   # produção, porta da variável PORT (padrão 3000)
 ```
 
 Node 20.9 ou mais novo.
