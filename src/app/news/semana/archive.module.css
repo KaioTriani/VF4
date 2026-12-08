@@ -1,0 +1,73 @@
+.head {
+  display: grid;
+  gap: 0.6rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 4px solid #000;
+  margin-bottom: 2rem;
+}
+.brand {
+  font-weight: 900;
+  font-variation-settings: 'wdth' 125;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+}
+.title {
+  font-size: clamp(2.8rem, 7vw, 6rem);
+  font-weight: 900;
+  font-variation-settings: 'wdth' 50;
+  text-transform: uppercase;
+  line-height: 0.85;
+}
+.desc {
+  font-family: var(--f-serif);
+  font-size: 1.15rem;
+  color: var(--muted);
+  max-width: 60ch;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 2rem 1.5rem;
+}
+.card {
+  display: grid;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+.card img {
+  width: 100%;
+  height: auto;
+  transition: transform 0.35s var(--ease-out), box-shadow 0.2s var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .card:hover img {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 40px -20px rgba(0, 0, 0, 0.6);
+  }
+}
+.label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gold-ink);
+}
+.cardTitle {
+  font-size: 1.3rem;
+  font-weight: 900;
+  font-variation-settings: 'wdth' 62;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.period {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.next {
+  display: grid;
+  align-content: end;
+  gap: 0.5rem;
+  aspect-ratio: 1080 / 1350;
+  padding: 1.25rem;
+  border: 2px dashed #bbb;
+}

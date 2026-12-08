@@ -1,0 +1,213 @@
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--black);
+}
+
+.media {
+  position: absolute;
+  inset: -6% 0 0 38%;
+  z-index: -3;
+}
+.photo,
+.video {
+  object-fit: cover;
+  object-position: 40% 30%;
+  filter: grayscale(1) contrast(1.25) brightness(0.62);
+}
+.video {
+  width: 100%;
+  height: 100%;
+}
+.media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--black) 0%, rgba(0, 0, 0, 0.82) 22%, rgba(0, 0, 0, 0.2) 60%, rgba(0, 0, 0, 0.55) 100%),
+    linear-gradient(0deg, var(--black) 0%, transparent 35%, transparent 75%, rgba(0, 0, 0, 0.7) 100%);
+}
+.grain {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.stripes {
+  position: absolute;
+  inset: -10% 0 0 0;
+  z-index: -2;
+  display: flex;
+  justify-content: space-between;
+  padding-inline: 3vw 8vw;
+  pointer-events: none;
+}
+.stripes span {
+  width: 1px;
+  height: 120%;
+  background: linear-gradient(to bottom, rgba(224, 173, 85, 0) 0%, rgba(224, 173, 85, 0.55) 40%, rgba(224, 173, 85, 0.1) 100%);
+  opacity: calc(0.35 + (var(--i) / 22));
+}
+
+.crest {
+  position: absolute;
+  z-index: -1;
+  right: 1vw;
+  top: 47%;
+  width: min(48vw, 700px);
+  aspect-ratio: 1;
+  translate: 0 -50%;
+}
+
+.copy {
+  position: relative;
+  align-self: end;
+  padding-top: calc(var(--nav-h) + 6vh);
+  padding-bottom: 2rem;
+}
+
+.title {
+  font-size: clamp(3.4rem, 9.6vw, 10.5rem);
+  font-weight: 900;
+  font-variation-settings: 'wdth' 50;
+  text-transform: uppercase;
+  line-height: 0.82;
+  letter-spacing: -0.005em;
+}
+.titleAlt {
+  color: transparent;
+  -webkit-text-stroke: 1.6px var(--white);
+}
+
+.foot {
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1.5rem 3rem;
+}
+.sub {
+  max-width: 34ch;
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.86);
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.ticker {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 3rem;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding: 1.1rem var(--gutter) 1.4rem;
+  max-width: var(--max);
+  width: 100%;
+  margin-inline: auto;
+}
+.ticker > div {
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+}
+.ticker dt {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-variation-settings: 'wdth' 120;
+  color: var(--gold-bright);
+}
+.ticker dd {
+  margin: 0;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.scrollCue {
+  margin-left: auto;
+}
+.cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.8rem;
+  text-decoration: none;
+  color: var(--concrete);
+  min-height: 44px;
+}
+.cue span {
+  position: relative;
+  width: 1px;
+  height: 34px;
+  background: rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+}
+.cue span::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gold-bright);
+  animation: drop 1.8s var(--ease-io) infinite;
+}
+@keyframes drop {
+  0% { transform: translateY(-100%); }
+  60%, 100% { transform: translateY(100%); }
+}
+
+.credit {
+  position: absolute;
+  right: var(--gutter);
+  top: calc(var(--nav-h) + 1rem);
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.55);
+  writing-mode: vertical-rl;
+}
+
+@media (max-width: 900px) {
+  .media {
+    inset: 0;
+  }
+  .media::after {
+    background: linear-gradient(0deg, var(--black) 8%, rgba(0, 0, 0, 0.6) 50%, rgba(0, 0, 0, 0.75) 100%);
+  }
+  .hero {
+    /* espaço para a barra de atalhos do celular */
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+  .crest {
+    right: 50%;
+    translate: 50% 0;
+    top: calc(var(--nav-h) - 1.5rem);
+    width: min(60vw, 360px);
+  }
+  .copy {
+    padding-top: calc(var(--nav-h) + min(58vw, 340px));
+    padding-bottom: 1.25rem;
+  }
+  .title {
+    font-size: clamp(3rem, 14.5vw, 5.5rem);
+  }
+  .sub {
+    font-size: 1rem;
+  }
+  .ctas {
+    width: 100%;
+  }
+  .ctas :global(.btn) {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+  .ticker {
+    display: none;
+  }
+}

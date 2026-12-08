@@ -1,0 +1,29 @@
+.cd {
+  display: flex;
+  gap: 0.5rem;
+  min-height: 84px;
+}
+.cell {
+  display: grid;
+  justify-items: center;
+  min-width: 72px;
+  padding: 0.6rem 0.4rem;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+.v {
+  font-size: 2.4rem;
+  font-weight: 900;
+  font-variation-settings: 'wdth' 60;
+  line-height: 1;
+}
+.l {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--concrete);
+}
+.soon {
+  color: var(--gold-bright);
+  font-weight: 700;
+}

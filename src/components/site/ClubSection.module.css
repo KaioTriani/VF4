@@ -1,0 +1,188 @@
+.club {
+  overflow: hidden;
+  background: var(--black);
+}
+
+.year {
+  position: absolute;
+  top: 6%;
+  right: -2vw;
+  font-size: clamp(9rem, 30vw, 30rem);
+  font-weight: 900;
+  font-variation-settings: 'wdth' 50;
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(200, 144, 47, 0.32);
+  pointer-events: none;
+  user-select: none;
+}
+
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gutter);
+  row-gap: clamp(2.5rem, 6vw, 6rem);
+}
+
+.head {
+  grid-column: 1 / span 6;
+  align-self: end;
+  display: grid;
+  gap: 2rem;
+}
+
+.lead {
+  max-width: 34ch;
+}
+
+.photoA,
+.photoB {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: var(--carbon);
+}
+.photoA img,
+.photoB img {
+  object-fit: cover;
+}
+.photoA figcaption,
+.photoB figcaption {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.8);
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+  width: 100%;
+}
+
+.photoA {
+  grid-column: 7 / span 6;
+  grid-row: 1 / span 2;
+  aspect-ratio: 4 / 5;
+}
+
+.photoB {
+  grid-column: 1 / span 4;
+  aspect-ratio: 4 / 5;
+  margin-top: 4rem;
+}
+
+.text {
+  grid-column: 5 / span 5;
+  align-self: center;
+  display: grid;
+  gap: 1.1rem;
+}
+
+.sources {
+  font-size: 0.85rem;
+  color: var(--concrete);
+}
+.sources a {
+  color: var(--white);
+}
+
+.honours {
+  margin-top: clamp(5rem, 9vw, 8rem);
+}
+.honoursTitle {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-variation-settings: 'wdth' 120;
+  color: var(--concrete);
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+/* Linha em ouro que se desenha conforme a rolagem */
+.track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 2px;
+  background: var(--gold);
+  transform-origin: left;
+}
+
+.honour {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding: 1.75rem 1.5rem 1.75rem 0;
+  border-right: 1px solid var(--line);
+}
+.honour + .honour {
+  padding-left: 1.5rem;
+}
+.honour:last-child {
+  border-right: 0;
+}
+
+.hYear {
+  font-size: clamp(3.5rem, 7vw, 6.5rem);
+  font-weight: 900;
+  font-variation-settings: 'wdth' 50;
+  line-height: 0.85;
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgba(255, 255, 255, 0.7);
+}
+.honour[data-kind='titulo'] .hYear {
+  color: var(--gold);
+  -webkit-text-stroke: 0;
+}
+.hTitle {
+  font-weight: 800;
+  text-transform: uppercase;
+  font-variation-settings: 'wdth' 78;
+  font-size: 1.2rem;
+  line-height: 1.05;
+}
+.hDetail {
+  color: var(--concrete);
+  font-size: 0.95rem;
+  max-width: 26ch;
+}
+.hSource {
+  font-size: 0.75rem;
+  color: var(--concrete);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.25);
+}
+.hSource:hover {
+  color: var(--white);
+}
+
+@media (max-width: 900px) {
+  .head,
+  .photoA,
+  .photoB,
+  .text {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  .photoB {
+    width: 62%;
+    margin-top: 0;
+  }
+  .timeline {
+    grid-template-columns: 1fr 1fr;
+  }
+  .honour {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding-left: 0 !important;
+  }
+}

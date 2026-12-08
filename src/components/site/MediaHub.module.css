@@ -1,0 +1,305 @@
+.hub {
+  background: var(--black);
+  border-top: 1px solid var(--line);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 0.85fr;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  align-items: start;
+}
+
+.cat {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-variation-settings: 'wdth' 120;
+  color: var(--gold-bright);
+}
+.time {
+  font-size: 0.8rem;
+  color: var(--concrete);
+}
+
+.leadLink {
+  display: grid;
+  gap: 0.85rem;
+  text-decoration: none;
+}
+.leadImg {
+  position: relative;
+  aspect-ratio: 4 / 4.4;
+  overflow: hidden;
+  margin: 0 0 0.5rem;
+  background: var(--carbon);
+}
+.leadImg img {
+  object-fit: cover;
+  transition: transform 1.2s var(--ease-out), filter 0.8s var(--ease-out);
+}
+.leadTitle {
+  font-size: clamp(1.8rem, 2.8vw, 2.7rem);
+  font-weight: 850;
+  font-variation-settings: 'wdth' 64;
+  text-transform: uppercase;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+.dek {
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 48ch;
+}
+@media (hover: hover) {
+  .leadLink:hover .leadImg img {
+    transform: scale(1.04);
+    filter: grayscale(0) contrast(1.05);
+  }
+  .leadLink:hover .leadTitle {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--gold);
+  }
+}
+
+.list {
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+.item {
+  display: grid;
+  gap: 0.45rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+.itemTitle {
+  font-size: 1.2rem;
+  font-weight: 700;
+  font-variation-settings: 'wdth' 88;
+  line-height: 1.15;
+  text-wrap: pretty;
+  transition: color 0.2s var(--ease-out);
+}
+@media (hover: hover) {
+  .item:hover .itemTitle {
+    color: var(--gold-bright);
+  }
+}
+
+/* capa da edição semanal */
+.edition {
+  position: relative;
+  display: grid;
+  align-content: end;
+  gap: 0.6rem;
+  min-height: 100%;
+  aspect-ratio: 4 / 5.6;
+  padding: 1.5rem;
+  background: var(--white);
+  color: var(--black);
+  text-decoration: none;
+  overflow: hidden;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 26px), calc(100% - 26px) 100%, 0 100%);
+}
+.editionStripes {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(90deg, transparent 0 21px, rgba(0, 0, 0, 0.09) 21px 22px);
+  transition: transform 1s var(--ease-out);
+}
+.editionBrand {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.5rem;
+  right: 1.5rem;
+  font-weight: 800;
+  font-variation-settings: 'wdth' 125;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--black);
+}
+.editionNum {
+  position: relative;
+  font-size: clamp(5rem, 9vw, 8rem);
+  font-weight: 900;
+  font-variation-settings: 'wdth' 50;
+  line-height: 0.8;
+  color: var(--gold);
+}
+.editionHead {
+  position: relative;
+  font-size: 1.5rem;
+  font-weight: 850;
+  font-variation-settings: 'wdth' 62;
+  text-transform: uppercase;
+  line-height: 0.95;
+}
+.editionMeta {
+  position: relative;
+  font-size: 0.8rem;
+  color: #444;
+}
+.editionCta {
+  position: relative;
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+@media (hover: hover) {
+  .edition:hover .editionStripes {
+    transform: translateX(-22px);
+  }
+}
+
+.playRow {
+  margin-top: clamp(3rem, 6vw, 5rem);
+  display: grid;
+  grid-template-columns: 0.9fr 2fr;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  align-items: stretch;
+}
+.playCard {
+  position: relative;
+  display: grid;
+  align-content: space-between;
+  gap: 0.75rem;
+  padding: 1.75rem;
+  background: var(--carbon);
+  text-decoration: none;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: box-shadow 0.2s var(--ease-out);
+}
+.playCard::after {
+  content: '';
+  position: absolute;
+  inset: auto -20% -60% 30%;
+  height: 120%;
+  background: radial-gradient(closest-side, rgba(224, 173, 85, 0.25), transparent);
+  z-index: -1;
+}
+.playCard[data-live]::after {
+  background: radial-gradient(closest-side, rgba(229, 36, 27, 0.35), transparent);
+}
+@media (hover: hover) {
+  .playCard:hover {
+    box-shadow: inset 0 0 0 1px var(--gold);
+  }
+}
+.playBrand {
+  font-weight: 900;
+  font-variation-settings: 'wdth' 125;
+  text-transform: uppercase;
+  font-size: 1.1rem;
+  letter-spacing: 0.02em;
+}
+.playBrand b {
+  color: var(--gold-bright);
+}
+.playKicker {
+  font-size: 0.78rem;
+  color: var(--concrete);
+}
+.liveTag {
+  justify-self: start;
+  padding: 0.25rem 0.55rem;
+  background: var(--live);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.playTitle {
+  font-size: 1.6rem;
+  font-weight: 850;
+  font-variation-settings: 'wdth' 66;
+  text-transform: uppercase;
+  line-height: 0.98;
+}
+.playWhen {
+  color: var(--gold-bright);
+  font-weight: 700;
+}
+
+.videos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+.video {
+  display: grid;
+  gap: 0.6rem;
+  text-decoration: none;
+}
+.thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--carbon);
+}
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease-out);
+}
+.vTitle {
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  font-variation-settings: 'wdth' 90;
+}
+@media (hover: hover) {
+  .video:hover img {
+    transform: scale(1.06);
+  }
+  .video:hover .vTitle {
+    color: var(--gold-bright);
+  }
+}
+
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .lead {
+    grid-column: 1 / -1;
+  }
+  .leadImg {
+    aspect-ratio: 16 / 10;
+  }
+  .playRow {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 680px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .edition {
+    aspect-ratio: auto;
+    min-height: 420px;
+  }
+  .videos {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,36 @@
+.wrap {
+  --mx: 0;
+  --my: 0;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 900px;
+}
+
+.svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(58%, 340px);
+  height: auto;
+  translate: -50% -50%;
+  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 1px rgba(224, 173, 85, 0.6));
+  transform: rotateY(calc(var(--mx) * 14deg)) rotateX(calc(var(--my) * -10deg));
+  transition: opacity 0.8s var(--ease-out);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.1s var(--ease-out);
+}
+
+.wrap[data-mode='gl'] .canvas {
+  opacity: 1;
+}
+.wrap[data-mode='gl'] .svg {
+  opacity: 0;
+}

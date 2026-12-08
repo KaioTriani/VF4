@@ -1,0 +1,41 @@
+.band {
+  overflow: hidden;
+  padding-block: clamp(0.9rem, 2vw, 1.4rem);
+  background: var(--gold);
+  color: var(--black);
+  user-select: none;
+}
+.band[data-tone='dark'] {
+  background: var(--black);
+  color: var(--white);
+  border-block: 1px solid var(--line);
+}
+.track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+.group {
+  display: flex;
+  flex: none;
+}
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 2rem);
+  padding-right: clamp(1rem, 2.5vw, 2rem);
+  font-size: clamp(1.6rem, 4.6vw, 3.6rem);
+  font-weight: 900;
+  font-variation-settings: 'wdth' 55;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+}
+.band[data-tone='dark'] .item:nth-child(even) {
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgba(255, 255, 255, 0.8);
+}
+.mark {
+  width: 0.5em;
+  height: 0.6em;
+}

@@ -1,0 +1,30 @@
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-variation-settings: 'wdth' 120;
+  margin-right: 0.5rem;
+}
+.btn {
+  min-height: 40px;
+  padding: 0 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px currentColor;
+  transition: background 0.2s var(--ease-out), color 0.2s var(--ease-out);
+}
+.share[data-tone='light'] .btn:hover {
+  background: #000;
+  color: #fff;
+}
+.share[data-tone='dark'] .btn:hover {
+  background: #fff;
+  color: #000;
+}

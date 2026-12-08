@@ -1,0 +1,439 @@
+/* ==========================================================================
+   VF4 FUTEBOL CLUBE / sistema visual
+   Preto e branco do escudo, ouro das listras finas da camisa.
+   Uma família tipográfica (Saira) usada em larguras diferentes, como nas artes do clube:
+   condensada e pesada para manchetes, expandida e quadrada para rótulos e números.
+   ========================================================================== */
+
+:root {
+  --black: #000000;
+  --carbon: #141414;
+  --carbon-2: #1d1d1d;
+  --white: #ffffff;
+  --concrete: #a3a3a3;
+  --line: rgba(255, 255, 255, 0.14);
+  --gold: #c8902f;
+  --gold-bright: #e0ad55;
+  --gold-ink: #8a5f14;
+  --live: #e5241b;
+
+  --f-sans: var(--font-saira), 'Saira', system-ui, sans-serif;
+  --f-serif: var(--font-serif), Georgia, serif;
+
+  --w-cond: 62;
+  --w-norm: 100;
+  --w-wide: 125;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --gutter: clamp(1.25rem, 3.2vw, 3rem);
+  --max: 1440px;
+  --nav-h: 76px;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scrollbar-color: var(--gold) var(--black);
+  scrollbar-width: thin;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--f-sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  font-variation-settings: 'wdth' 100;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'tnum' 0;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--black);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--black);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--carbon-2);
+  border: 2px solid var(--black);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold);
+}
+
+img,
+video,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+a,
+button,
+summary,
+[role='button'] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(200, 144, 47, 0.25);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+input,
+textarea {
+  caret-color: var(--gold);
+  font: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+ol,
+ul,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip {
+  position: fixed;
+  left: 1rem;
+  top: -4rem;
+  z-index: 1000;
+  background: var(--gold);
+  color: var(--black);
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+  transition: top 0.2s var(--ease-out);
+}
+.skip:focus {
+  top: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   Tipografia
+   -------------------------------------------------------------------------- */
+
+.t-mega,
+.t-display,
+.t-head {
+  font-family: var(--f-sans);
+  text-transform: uppercase;
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.t-mega {
+  font-size: clamp(3.4rem, 10.4vw, 11.5rem);
+  font-weight: 900;
+  font-variation-settings: 'wdth' 50;
+}
+
+.t-display {
+  font-size: clamp(2.6rem, 6.4vw, 6.5rem);
+  font-weight: 850;
+  font-variation-settings: 'wdth' 56;
+}
+
+.t-head {
+  font-size: clamp(1.6rem, 2.8vw, 2.6rem);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 70;
+  line-height: 0.95;
+}
+
+.t-wide {
+  font-variation-settings: 'wdth' 125;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  font-size: 0.78rem;
+}
+
+.t-num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+.t-lead {
+  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+  line-height: 1.45;
+  max-width: 38ch;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.t-body {
+  max-width: 66ch;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px currentColor;
+  -webkit-text-stroke-color: rgba(255, 255, 255, 0.9);
+}
+
+/* --------------------------------------------------------------------------
+   Estrutura
+   -------------------------------------------------------------------------- */
+
+.wrap {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  position: relative;
+  padding-block: clamp(5rem, 11vw, 10rem);
+}
+
+/* Listras: o grafismo da camisa. Linhas finas em ouro, espaçamento irregular. */
+.pinstripes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0 calc(var(--stripe-gap, 64px) - 1px),
+    var(--stripe-color, rgba(200, 144, 47, 0.32)) calc(var(--stripe-gap, 64px) - 1px) var(--stripe-gap, 64px)
+  );
+}
+
+/* Grão de filme sobre fotografia */
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  opacity: 0.09;
+  mix-blend-mode: overlay;
+  animation: grain 0.9s steps(4) infinite;
+}
+
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-3%, 2%); }
+  50% { transform: translate(2%, -3%); }
+  75% { transform: translate(-1%, 3%); }
+}
+
+.photo-bw img {
+  filter: grayscale(1) contrast(1.12) brightness(0.92);
+}
+
+/* --------------------------------------------------------------------------
+   Botões
+   -------------------------------------------------------------------------- */
+
+.btn {
+  --bg: var(--white);
+  --fg: var(--black);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 52px;
+  padding: 0 1.5rem;
+  background: var(--bg);
+  color: var(--fg);
+  text-decoration: none;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-variation-settings: 'wdth' 112;
+  letter-spacing: 0.06em;
+  font-size: 0.82rem;
+  overflow: hidden;
+  isolation: isolate;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+  transition: color 0.2s var(--ease-out);
+}
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--gold);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.3s var(--ease-out);
+}
+@media (hover: hover) {
+  .btn:hover::before {
+    transform: scaleY(1);
+  }
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn--ghost {
+  --bg: transparent;
+  --fg: var(--white);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+}
+.btn--ghost:hover {
+  color: var(--black);
+}
+.btn svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.link-line {
+  position: relative;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.3s var(--ease-out);
+}
+@media (hover: hover) {
+  .link-line:hover {
+    background-size: 100% 1px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Reveal: estado visível por padrão. O JS só anima se o usuário aceita movimento.
+   -------------------------------------------------------------------------- */
+
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+.line-mask > span {
+  display: block;
+  will-change: transform;
+}
+
+/* View transitions entre páginas */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+::view-transition-group(.morph) {
+  animation-duration: 0.55s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+::view-transition-image-pair(.morph) {
+  animation-name: via-blur;
+}
+@keyframes via-blur {
+  35% {
+    filter: blur(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .grain::after {
+    animation: none;
+  }
+}
+
+/* Abertura: trava a rolagem enquanto a cortina está de pé */
+html.intro-on body {
+  overflow: hidden;
+}
+
+/* Espaço para a barra de atalhos do celular não cobrir o rodapé */
+@media (max-width: 900px) {
+  #contato {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Barra de progresso da leitura, em ouro, no topo */
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}

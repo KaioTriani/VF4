@@ -1,0 +1,268 @@
+.bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: var(--nav-h);
+}
+
+.bar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom: 1px solid var(--line);
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-out);
+}
+.bar[data-scrolled]::before {
+  opacity: 1;
+}
+.bar[data-open]::before {
+  opacity: 0;
+}
+
+.inner {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  margin-right: auto;
+}
+.crest {
+  width: 34px;
+  height: auto;
+  transition: transform 0.6s var(--ease-out);
+}
+@media (hover: hover) {
+  .brand:hover .crest {
+    transform: rotate(-6deg) scale(1.06);
+  }
+}
+.brandName {
+  font-weight: 800;
+  font-variation-settings: 'wdth' 125;
+  letter-spacing: 0.04em;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.brandName span {
+  font-weight: 500;
+  color: var(--concrete);
+}
+
+.quick {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+.quickLink {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-variation-settings: 'wdth' 115;
+  text-decoration: none;
+  padding: 0.6rem 0;
+}
+@media (hover: hover) {
+  .quickLink:hover {
+    color: var(--gold-bright);
+  }
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding-inline: 0.25rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  font-variation-settings: 'wdth' 115;
+}
+.burger {
+  position: relative;
+  width: 28px;
+  height: 14px;
+}
+.burger i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 6px;
+  height: 2px;
+  background: currentColor;
+  transform-origin: right center;
+  transition: transform 0.3s var(--ease-out);
+}
+.burger i:first-child {
+  transform: translateY(-4px);
+}
+.burger i:last-child {
+  transform: translateY(4px) scaleX(0.64);
+}
+.bar[data-open] .burger i {
+  transform-origin: center;
+}
+.bar[data-open] .burger i:first-child {
+  transform: rotate(45deg);
+}
+.bar[data-open] .burger i:last-child {
+  transform: rotate(-45deg);
+}
+
+/* Painel */
+.panel {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  visibility: hidden;
+  background: var(--black);
+  clip-path: inset(0 0 100% 0);
+  display: grid;
+  grid-template-columns: 1fr minmax(260px, 30%);
+  gap: var(--gutter);
+  padding: calc(var(--nav-h) + 3vh) var(--gutter) 4vh;
+  overflow-y: auto;
+}
+
+.stripes {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+  padding-inline: 4vw;
+  pointer-events: none;
+}
+.stripes span {
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(200, 144, 47, 0.5), rgba(200, 144, 47, 0.08));
+}
+
+.menuNav {
+  position: relative;
+  align-self: center;
+}
+
+.list {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.mask {
+  display: block;
+  overflow: hidden;
+}
+
+.link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1rem;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-weight: 900;
+  font-variation-settings: 'wdth' 50;
+  font-size: clamp(2.6rem, 7.2vh, 5.6rem);
+  line-height: 0.95;
+  color: var(--white);
+  transition: color 0.2s var(--ease-out), font-variation-settings 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .list:hover .link {
+    color: rgba(255, 255, 255, 0.28);
+  }
+  .list .link:hover,
+  .list .link:focus-visible {
+    color: var(--white);
+    font-variation-settings: 'wdth' 90;
+    transform: translateX(0.5rem);
+  }
+}
+
+.item:nth-last-child(2) .link,
+.item:nth-last-child(3) .link {
+  color: var(--gold-bright);
+}
+
+.meta {
+  position: relative;
+  align-self: end;
+  display: grid;
+  gap: 1.75rem;
+  padding-bottom: 1rem;
+}
+.motto {
+  font-weight: 800;
+  font-variation-settings: 'wdth' 70;
+  text-transform: uppercase;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.social {
+  display: grid;
+  gap: 0.5rem;
+}
+.social a {
+  text-decoration: none;
+  font-size: 1.05rem;
+}
+.contact {
+  color: var(--concrete);
+  font-size: 0.95rem;
+}
+.contact a {
+  color: var(--white);
+  text-decoration: none;
+}
+
+@media (max-width: 860px) {
+  .quickLink {
+    display: none;
+  }
+  .brandName span {
+    display: none;
+  }
+  .panel {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 2.5rem;
+  }
+  .menuNav {
+    align-self: start;
+  }
+  .link {
+    font-size: clamp(2.2rem, 10.5vw, 3.4rem);
+  }
+  .stripes {
+    padding-inline: 6vw;
+  }
+  .stripes span:nth-child(even) {
+    display: none;
+  }
+}
+
+/* No celular os atalhos ficam na barra inferior (MobileDock) */
+@media (max-width: 900px) {
+  .quick {
+    display: none;
+  }
+}

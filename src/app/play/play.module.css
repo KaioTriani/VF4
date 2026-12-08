@@ -1,0 +1,111 @@
+/* VF4 PLAY: preto total, ouro como acento e vermelho só para o "ao vivo". */
+.app {
+  min-height: 100vh;
+  background: var(--black);
+  color: var(--white);
+  color-scheme: dark;
+  display: flex;
+  flex-direction: column;
+}
+.app main {
+  flex: 1;
+}
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 1rem 2rem;
+  padding: 0.75rem var(--gutter);
+  background: rgba(0, 0, 0, 0.86);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  font-size: 1.35rem;
+  font-weight: 900;
+  font-variation-settings: 'wdth' 62;
+  text-transform: uppercase;
+  min-height: 44px;
+}
+.logo b {
+  color: var(--gold-bright);
+}
+.crest {
+  width: 30px;
+}
+.nav {
+  display: flex;
+  gap: 0.25rem;
+  margin-right: auto;
+}
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--concrete);
+  white-space: nowrap;
+  transition: color 0.25s var(--ease-out);
+}
+.nav a:hover {
+  color: var(--white);
+}
+.topRight {
+  display: flex;
+  gap: 0.5rem;
+}
+.sub,
+.site {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 0.9rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+.sub {
+  background: var(--white);
+  color: var(--black);
+}
+.site {
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.foot {
+  padding: 2rem var(--gutter) 2.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--concrete);
+  font-size: 0.85rem;
+}
+.foot p {
+  max-width: 70ch;
+}
+@media (max-width: 900px) {
+  .top {
+    flex-wrap: wrap;
+  }
+  .nav {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    margin: 0 calc(var(--gutter) * -1);
+    padding-inline: calc(var(--gutter) - 0.75rem);
+  }
+  .topRight {
+    margin-left: auto;
+  }
+  .site {
+    display: none;
+  }
+}
